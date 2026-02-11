@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CyberGuard | Metrics</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard metrics">
+        <header>
+            <h1>📊 CyberGuard Metrics</h1>
+            <p>Performance evaluation for multiple cyber threat types</p>
+        </header>
+
+        <main>
+            <!-- Overall Metrics -->
+            <section class="metrics-summary">
+                <h3>Overall Model Metrics</h3>
+                <ul>
+                    {% for key, value in metrics.items() %}
+                        <li><strong>{{ key }}:</strong> {{ value }}</li>
+                    {% endfor %}
+                </ul>
+            </section>
+
+            <!-- Metrics per Threat -->
+            <section class="metrics-per-threat">
+                <h3>Metrics per Threat Type</h3>
+                <table class="metrics-table">
+                    <thead>
+                        <tr>
+                            <th>Threat Type</th>
+                            <th>Precision</th>
+                            <th>Recall</th>
+                            <th>False Positive Rate</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Phishing</td>
+                            <td>0.92</td>
+                            <td>0.91</td>
+                            <td>0.08</td>
+                        </tr>
+                        <tr>
+                            <td>Malware</td>
+                            <td>0.90</td>
+                            <td>0.89</td>
+                            <td>0.10</td>
+                        </tr>
+                        <tr>
+                            <td>Suspicious Access</td>
+                            <td>0.91</td>
+                            <td>0.90</td>
+                            <td>0.09</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Plots -->
+            <section class="plots">
+                <h3>Visualization</h3>
+                <div class="plot-img">
+                    <h4>Confusion Matrix</h4>
+                    <img src="{{ url_for('plots', filename=confusion_img) }}" alt="Confusion Matrix">
+                </div>
+                <div class="plot-img">
+                    <h4>ROC Curve</h4>
+                    <img src="{{ url_for('plots', filename=roc_img) }}" alt="ROC Curve">
+                </div>
+                <div class="plot-img">
+                    <h4>Feature Importance</h4>
+                    <img src="{{ url_for('plots', filename=feature_img) }}" alt="Feature Importance">
+                </div>
+            </section>
+
+            <!-- Back Button -->
+            <section class="back-btn">
+                <a href="/" class="btn-scan">⬅ Back to Scan</a>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

@@ -1,0 +1,287 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Plus+Jakarta+Sans:wght@400;600&family=JetBrains+Mono&display=swap');
+
+:root {
+    --bg: #030712;
+    --card: rgba(10, 15, 28, 0.75);
+    --primary: #3b82f6;
+    --primary-glow: rgba(59, 130, 246, 0.35);
+    --accent: #60a5fa;
+    --text: #f1f5f9;
+    --border: rgba(255, 255, 255, 0.08);
+    /* Result Colors */
+    --danger: #ff4d4d;
+    --success: #00ffaa;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background-color: var(--bg);
+    background-image:
+        radial-gradient(circle at top right, rgba(29, 78, 216, 0.15), transparent),
+        url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=2072&auto=format&fit=crop');
+    background-size: cover;
+    background-attachment: fixed;
+    background-position: center;
+    color: var(--text);
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+/* ----------------- CONTAINER ----------------- */
+.dashboard {
+    background: var(--card);
+    backdrop-filter: blur(25px) saturate(180%);
+    -webkit-backdrop-filter: blur(25px) saturate(180%);
+    border: 1px solid var(--border);
+    border-radius: 35px;
+    padding: 3rem;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), 0 0 40px var(--primary-glow);
+    max-width: 800px; /* Slimmer for vertical charts */
+    margin: 2rem auto;
+}
+
+/* ----------------- VERTICAL PLOTS (One after another) ----------------- */
+.plots {
+    display: flex;
+    flex-direction: column; /* Stacks charts vertically */
+    gap: 30px;
+    margin-top: 2rem;
+}
+
+.plot-img {
+    background: rgba(0, 0, 0, 0.2);
+    padding: 20px;
+    border-radius: 24px;
+    border: 1px solid var(--border);
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.plot-img:hover {
+    transform: scale(1.02);
+    border-color: var(--primary);
+}
+
+.plot-img h4 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 0.9rem;
+    color: var(--accent);
+    margin-bottom: 15px;
+    letter-spacing: 1px;
+}
+
+.plot-img img {
+    width: 100%;
+    max-width: 600px; /* Prevents images from getting too huge */
+    height: auto;
+    border-radius: 12px;
+}
+
+/* ----------------- RESULT DYNAMIC COLORS ----------------- */
+/* Add these classes to your result HTML based on prediction */
+.result-text.malicious {
+    color: var(--danger);
+    text-shadow: 0 0 15px rgba(255, 77, 77, 0.5);
+    font-weight: 700;
+}
+
+.result-text.safe {
+    color: var(--success);
+    text-shadow: 0 0 15px rgba(0, 255, 170, 0.5);
+    font-weight: 700;
+}
+
+/* ----------------- LOWERED BUTTON SECTION ----------------- */
+.back-btn {
+    margin-top: 80px; /* Pushed significantly lower */
+    text-align: center;
+    display: block;
+    padding-bottom: 20px;
+}
+
+.btn-scan {
+    display: inline-block;
+    text-decoration: none;
+    width: auto;
+    min-width: 280px;
+    padding: 20px 45px;
+    background: linear-gradient(135deg, #1e40af, #3b82f6);
+    color: white !important;
+    border: none;
+    border-radius: 20px;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+    cursor: pointer;
+    letter-spacing: 3px;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 10px 25px rgba(59, 130, 246, 0.4);
+}
+
+.btn-scan:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px var(--primary-glow);
+    filter: brightness(1.1);
+}
+
+/* ----------------- TABLE & SUMMARY ----------------- */
+.metrics-table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0 8px;
+    margin-top: 1rem;
+}
+
+.metrics-table th {
+    color: var(--primary);
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    padding: 12px;
+    text-align: left;
+}
+
+.metrics-table td {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 15px;
+    font-family: 'JetBrains Mono', monospace;
+}
+
+.metrics-table tr td:first-child { border-radius: 12px 0 0 12px; }
+.metrics-table tr td:last-child { border-radius: 0 12px 12px 0; }
+
+.metrics-summary ul {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.metrics-summary li {
+    background: rgba(59, 130, 246, 0.1);
+    padding: 12px 20px;
+    border-radius: 15px;
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    font-size: 0.85rem;
+}
+/* ----------------- MODERNIZED SEARCH BOX ----------------- */
+.input-group {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin: 30px 0;
+}
+
+.custom-input {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.05); /* Ultra-transparent white */
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(59, 130, 246, 0.3); /* Subtle blue border */
+    border-radius: 15px;
+    padding: 16px 25px;
+    font-family: 'JetBrains Mono', monospace;
+    color: #fff;
+    font-size: 1rem;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Better Placeholder */
+.custom-input::placeholder {
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 0.9rem;
+}
+
+/* Interactive Focus State */
+.custom-input:focus {
+    outline: none;
+    background: rgba(59, 130, 246, 0.1);
+    border-color: var(--primary);
+    box-shadow: 0 0 20px rgba(59, 130, 246, 0.2),
+                inset 0 0 10px rgba(59, 130, 246, 0.1);
+    transform: translateY(-1px);
+}
+
+/* Hover Effect */
+.custom-input:hover {
+    background: rgba(255, 255, 255, 0.08);
+    border-color: rgba(59, 130, 246, 0.5);
+}
+
+/* Adjust the Analyze button to align with the new input height */
+.btn-analyze {
+    height: 56px; /* Matches input height */
+    margin-top: 0 !important; /* Removes the margin to keep them on the same line */
+    white-space: nowrap;
+}
+/* ----------------- DYNAMIC RESULT STYLES ----------------- */
+
+/* Common base for the result text */
+.result-text {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 2.5rem;
+    text-align: center;
+    padding: 30px;
+    margin: 40px auto;
+    border-radius: 20px;
+    max-width: 600px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    transition: all 0.5s ease-in-out;
+}
+
+/* MALICIOUS: Red Glow & Alert Styling */
+.result-text.malicious {
+    color: #ff3e3e;
+    background: rgba(255, 62, 62, 0.05);
+    border: 2px solid #ff3e3e;
+    text-shadow: 0 0 20px rgba(255, 62, 62, 0.6);
+    box-shadow: 0 0 40px rgba(255, 62, 62, 0.15),
+                inset 0 0 20px rgba(255, 62, 62, 0.1);
+    animation: alert-pulse 2s infinite;
+}
+
+/* SAFE: Green Glow & Secure Styling */
+.result-text.safe {
+    color: #00ffaa;
+    background: rgba(0, 255, 170, 0.05);
+    border: 2px solid #00ffaa;
+    text-shadow: 0 0 20px rgba(0, 255, 170, 0.6);
+    box-shadow: 0 0 40px rgba(0, 255, 170, 0.15),
+                inset 0 0 20px rgba(0, 255, 170, 0.1);
+}
+
+/* ----------------- LOWERED ACTION AREA ----------------- */
+.action-area {
+    margin-top: 80px; /* Pushes buttons way down from the result */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+}
+
+.action-area button {
+    min-width: 300px;
+    padding: 18px;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #1e40af, #3b82f6);
+    color: white;
+    border: none;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.action-area button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(59, 130, 246, 0.4);
+}
+
+/* ----------------- ANIMATION ----------------- */
+@keyframes alert-pulse {
+    0% { opacity: 1; }
+    50% { opacity: 0.8; transform: scale(1.02); }
+    100% { opacity: 1; }
+}

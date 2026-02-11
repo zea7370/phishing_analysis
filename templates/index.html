@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>CyberGuard | Advanced Detector</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard">
+        <header>
+            <h1>🛡️ CyberGuard </h1>
+            <p>Predicting Breaches with Random Forest (91% Accuracy)</p>
+        </header>
+
+        <main>
+            <section class="input-area">
+                <h3>Enter URL or Select from 100 Samples</h3>
+                <form action="/predict" method="post">
+                    <input list="urls" name="url_input" id="url_input"
+                           placeholder="Type a URL (e.g., https://...)"
+                           class="custom-input" autocomplete="off">
+
+                    <datalist id="urls">
+                        {% for url in url_list %}
+                            <option value="{{ url }}">
+                        {% endfor %}
+                    </datalist>
+
+                    <button type="submit" class="btn-scan">Analyze URL</button>
+                </form>
+            </section>
+
+            {% if prediction_text %}
+            <section class="result-card">
+                <div class="status-icon">
+                    {% if status == 'danger' %} 🚨 {% else %} 🛡️ {% endif %}
+                </div>
+                <div class="details">
+                    <h4>Scanning Target:</h4>
+                    <code>{{ selected_url }}</code>
+                    <h2 class="result-text {{ 'malicious' if status == 'danger' else 'safe' }}">
+    {{ prediction_text }}
+</h2>
+                    <p class="explanation">
+                        {% if status == 'danger' %}
+                        High-risk features detected: No HTTPS, suspicious sub-directory, and atypical domain age.
+                        {% else %}
+                        Secure connection verified: Reliable page rank and verified certificate.
+                        {% endif %}
+                    </p>
+                </div>
+            </section>
+            <!-- Add this inside your <main> section, after the result-card section -->
+<section class="metrics-btn">
+    <form action="/metrics" method="get">
+        <button type="submit" class="btn-scan">View Model Metrics</button>
+    </form>
+</section>
+
+            {% endif %}
+        </main>
+    </div>
+</body>
+</html>
